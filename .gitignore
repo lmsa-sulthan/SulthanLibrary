@@ -1,0 +1,15 @@
+# Compiled Java classes and archives
+*.class
+*.jar
+build/
+out/
+
+# Generated package folder when compiled with `javac -d .`
+SulthanLibrary/
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
