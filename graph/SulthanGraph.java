@@ -2,13 +2,6 @@ package SulthanLibrary.graph;
 
 import SulthanLibrary.queue.SulthanQueue;
 
-/**
- * A generic weighted, undirected simple graph built from linked adjacency lists.
- * Provides BFS, DFS, Dijkstra's shortest paths, Prim's MST, and Kruskal's MST
- * without relying on {@code java.util} collections.
- *
- * @param <T> the type of vertex labels stored in this graph
- */
 public class SulthanGraph<T> {
 
     private static final class Vertex<T> {
@@ -63,11 +56,6 @@ public class SulthanGraph<T> {
         this.edgeCount = 0;
     }
 
-    /**
-     * Adds a vertex if it does not already exist.
-     *
-     * @return {@code true} if the vertex was added, {@code false} if it already existed
-     */
     public boolean addVertex(T label) {
         if (hasVertex(label)) {
             return false;
@@ -86,22 +74,18 @@ public class SulthanGraph<T> {
         return true;
     }
 
-    /** Returns {@code true} if a vertex with the given label exists. */
     public boolean hasVertex(T label) {
         return findVertex(label) != null;
     }
 
-    /** Returns the number of vertices in the graph. */
     public int vertexCount() {
         return vertexCount;
     }
 
-    /** Returns {@code true} if the graph contains no vertices. */
     public boolean isEmpty() {
         return vertexCount == 0;
     }
 
-    /** Removes all vertices and edges from the graph. */
     public void clear() {
         vertices = null;
         allEdges = null;
@@ -109,12 +93,6 @@ public class SulthanGraph<T> {
         edgeCount = 0;
     }
 
-    /**
-     * Adds an undirected weighted edge between two distinct vertices.
-     * Missing vertices are created automatically. Self-loops and duplicate edges are rejected.
-     *
-     * @return {@code true} if the edge was added, {@code false} otherwise
-     */
     public boolean addEdge(T fromLabel, T toLabel, int weight) {
         if (valuesEqual(fromLabel, toLabel) || hasEdge(fromLabel, toLabel)) {
             return false;
@@ -128,7 +106,6 @@ public class SulthanGraph<T> {
         return true;
     }
 
-    /** Returns {@code true} if an edge exists between the two vertices. */
     public boolean hasEdge(T fromLabel, T toLabel) {
         Vertex<T> from = findVertex(fromLabel);
         if (from == null) {
@@ -142,7 +119,6 @@ public class SulthanGraph<T> {
         return false;
     }
 
-    /** Returns the number of undirected edges in the graph. */
     public int edgeCount() {
         return edgeCount;
     }
@@ -153,11 +129,6 @@ public class SulthanGraph<T> {
         return vertex == null ? "[]" : formatNeighbors(vertex);
     }
 
-    /**
-     * Runs Breadth-First Search starting from {@code start}.
-     *
-     * @return visit order formatted as {@code [A, B, C]}, or {@code []} if {@code start} is absent
-     */
     public String bfs(T start) {
         Vertex<T> origin = findVertex(start);
         if (origin == null) {
@@ -182,11 +153,6 @@ public class SulthanGraph<T> {
         return sb.append(']').toString();
     }
 
-    /**
-     * Runs Depth-First Search starting from {@code start}.
-     *
-     * @return visit order formatted as {@code [A, B, C]}, or {@code []} if {@code start} is absent
-     */
     public String dfs(T start) {
         Vertex<T> origin = findVertex(start);
         if (origin == null) {
@@ -198,10 +164,6 @@ public class SulthanGraph<T> {
         return sb.append(']').toString();
     }
 
-    /**
-     * Computes shortest distances from {@code source} using Dijkstra's algorithm.
-     * Requires non-negative edge weights. Unreachable vertices are reported as {@code INF}.
-     */
     public String dijkstra(T source) {
         Vertex<T> origin = findVertex(source);
         if (origin == null) {
@@ -219,12 +181,6 @@ public class SulthanGraph<T> {
         return sb.append('}').toString();
     }
 
-    /**
-     * Finds the shortest path from {@code fromLabel} to {@code toLabel} using Dijkstra's algorithm.
-     * Requires non-negative edge weights.
-     *
-     * @return formatted path with total cost, or {@code "no path"} if unreachable
-     */
     public String shortestPath(T fromLabel, T toLabel) {
         Vertex<T> from = findVertex(fromLabel);
         Vertex<T> to = findVertex(toLabel);
@@ -240,10 +196,6 @@ public class SulthanGraph<T> {
         return sb.append(" (cost ").append(to.distance).append(')').toString();
     }
 
-    /**
-     * Computes a Minimum Spanning Tree (for the connected component containing {@code start})
-     * using Prim's algorithm.
-     */
     public String prim(T start) {
         Vertex<T> origin = findVertex(start);
         if (origin == null) {
@@ -278,10 +230,6 @@ public class SulthanGraph<T> {
         return sb.append("] total=").append(total).toString();
     }
 
-    /**
-     * Computes a Minimum Spanning Tree (or forest for disconnected graphs)
-     * using Kruskal's algorithm with Union-Find path compression.
-     */
     public String kruskal() {
         for (Vertex<T> current = vertices; current != null; current = current.next) {
             current.parent = current;
