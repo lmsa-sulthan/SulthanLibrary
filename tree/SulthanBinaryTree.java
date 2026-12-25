@@ -2,12 +2,6 @@ package SulthanLibrary.tree;
 
 import SulthanLibrary.queue.SulthanQueue;
 
-/**
- * A generic binary tree using level-order insertion.
- * Uses {@link SulthanQueue} internally so the library has zero {@code java.util} dependencies.
- *
- * @param <T> the type of elements stored in this tree
- */
 public class SulthanBinaryTree<T> {
 
     private static final class Node<T> {
@@ -23,13 +17,11 @@ public class SulthanBinaryTree<T> {
     private Node<T> root;
     private int size;
 
-    /** Creates an empty binary tree. */
     public SulthanBinaryTree() {
         this.root = null;
         this.size = 0;
     }
 
-    /** Inserts an element into the first available level-order slot. */
     public void insert(T value) {
         Node<T> node = new Node<>(value);
         if (root == null) {
@@ -56,7 +48,6 @@ public class SulthanBinaryTree<T> {
         }
     }
 
-    /** Returns {@code true} if the specified value exists anywhere in the tree. */
     public boolean contains(T target) {
         if (root == null) {
             return false;
@@ -78,28 +69,24 @@ public class SulthanBinaryTree<T> {
         return false;
     }
 
-    /** Returns a preorder traversal (root, left, right) formatted as {@code [a, b, c]}. */
     public String preorder() {
         StringBuilder sb = new StringBuilder("[");
         collectPreorder(root, sb);
         return sb.append(']').toString();
     }
 
-    /** Returns an inorder traversal (left, root, right) formatted as {@code [a, b, c]}. */
     public String inorder() {
         StringBuilder sb = new StringBuilder("[");
         collectInorder(root, sb);
         return sb.append(']').toString();
     }
 
-    /** Returns a postorder traversal (left, right, root) formatted as {@code [a, b, c]}. */
     public String postorder() {
         StringBuilder sb = new StringBuilder("[");
         collectPostorder(root, sb);
         return sb.append(']').toString();
     }
 
-    /** Returns a breadth-first (level-order) traversal formatted as {@code [a, b, c]}. */
     public String levelOrder() {
         StringBuilder sb = new StringBuilder("[");
         if (root != null) {
@@ -119,27 +106,22 @@ public class SulthanBinaryTree<T> {
         return sb.append(']').toString();
     }
 
-    /** Returns the height of the tree (0 for empty, 1 for a single root node). */
     public int height() {
         return computeHeight(root);
     }
 
-    /** Returns the number of leaf nodes (nodes with no children). */
     public int countLeaves() {
         return countLeafNodes(root);
     }
 
-    /** Returns the total number of nodes in the tree. */
     public int size() {
         return size;
     }
 
-    /** Returns {@code true} if the tree contains no nodes. */
     public boolean isEmpty() {
         return size == 0;
     }
 
-    /** Removes all nodes from the tree. */
     public void clear() {
         root = null;
         size = 0;
