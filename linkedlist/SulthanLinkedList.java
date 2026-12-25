@@ -1,11 +1,5 @@
 package SulthanLibrary.linkedlist;
 
-/**
- * A generic singly linked list maintaining head and tail pointers
- * for O(1) insertions at both ends and O(1) size tracking.
- *
- * @param <T> the type of elements stored in this list
- */
 public class SulthanLinkedList<T> {
 
     private static final class Node<T> {
@@ -22,14 +16,12 @@ public class SulthanLinkedList<T> {
     private Node<T> tail;
     private int size;
 
-    /** Creates an empty linked list. */
     public SulthanLinkedList() {
         this.head = null;
         this.tail = null;
         this.size = 0;
     }
 
-    /** Appends an element to the end of the list. */
     public void add(T value) {
         Node<T> node = new Node<>(value, null);
         if (tail == null) {
@@ -42,7 +34,6 @@ public class SulthanLinkedList<T> {
         size++;
     }
 
-    /** Prepends an element to the beginning of the list. */
     public void addFirst(T value) {
         Node<T> node = new Node<>(value, head);
         head = node;
@@ -52,11 +43,6 @@ public class SulthanLinkedList<T> {
         size++;
     }
 
-    /**
-     * Inserts an element at the specified zero-based position.
-     *
-     * @throws IndexOutOfBoundsException if index is outside [0, size]
-     */
     public void insertAt(int index, T value) {
         if (index < 0 || index > size) {
             throw new IndexOutOfBoundsException("Index out of range: " + index);
@@ -74,21 +60,11 @@ public class SulthanLinkedList<T> {
         size++;
     }
 
-    /**
-     * Returns the element at the specified zero-based position.
-     *
-     * @throws IndexOutOfBoundsException if index is outside [0, size - 1]
-     */
     public T getAt(int index) {
         checkElementIndex(index);
         return nodeAt(index).value;
     }
 
-    /**
-     * Returns the first element in the list.
-     *
-     * @throws IndexOutOfBoundsException if the list is empty
-     */
     public T getFirst() {
         if (head == null) {
             throw new IndexOutOfBoundsException("List is empty");
@@ -96,11 +72,6 @@ public class SulthanLinkedList<T> {
         return head.value;
     }
 
-    /**
-     * Returns the last element in the list.
-     *
-     * @throws IndexOutOfBoundsException if the list is empty
-     */
     public T getLast() {
         if (tail == null) {
             throw new IndexOutOfBoundsException("List is empty");
@@ -108,11 +79,6 @@ public class SulthanLinkedList<T> {
         return tail.value;
     }
 
-    /**
-     * Removes the first occurrence of the specified value if present.
-     *
-     * @return {@code true} if an element was removed, {@code false} otherwise
-     */
     public boolean delete(T target) {
         Node<T> previous = null;
         Node<T> current = head;
@@ -136,15 +102,10 @@ public class SulthanLinkedList<T> {
         return false;
     }
 
-    /** Returns {@code true} if the list contains the specified value. */
     public boolean contains(T target) {
         return indexOf(target) >= 0;
     }
 
-    /**
-     * Returns the zero-based index of the first occurrence of the value,
-     * or {@code -1} if not found.
-     */
     public int indexOf(T target) {
         int index = 0;
         for (Node<T> current = head; current != null; current = current.next) {
@@ -156,17 +117,14 @@ public class SulthanLinkedList<T> {
         return -1;
     }
 
-    /** Returns {@code true} if the list contains no elements. */
     public boolean isEmpty() {
         return size == 0;
     }
 
-    /** Returns the number of elements in the list. */
     public int size() {
         return size;
     }
 
-    /** Removes all elements from the list. */
     public void clear() {
         head = null;
         tail = null;
